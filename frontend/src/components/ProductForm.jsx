@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { PlusIcon, RefreshIcon } from './Icons';
 
 const ProductForm = ({ onSubmit }) => {
   const [formData, setFormData] = useState({
@@ -111,12 +112,13 @@ const ProductForm = ({ onSubmit }) => {
         </div>
       </div>
 
-      <button type="submit" className="btn">
-        ➕ Ajouter le produit
+      <button type="submit" className="btn btn-with-icon">
+        <PlusIcon size={16} />
+        <span>Ajouter le produit</span>
       </button>
       <button
         type="button"
-        className="btn btn-secondary"
+        className="btn btn-secondary btn-with-icon"
         onClick={() => setFormData({
           name: '',
           description: '',
@@ -125,7 +127,8 @@ const ProductForm = ({ onSubmit }) => {
           category: 'Other'
         })}
       >
-        🔄 Réinitialiser
+        <RefreshIcon size={16} />
+        <span>Réinitialiser</span>
       </button>
     </form>
   );

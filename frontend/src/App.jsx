@@ -25,7 +25,7 @@ function App() {
       <Toaster position="top-right" />
 
       <div className="container">
-        <h1 className="title">🛍️ Boutique en ligne</h1>
+        <h1 className="title">Gestion des produits</h1>
 
         <Statistics products={products} />
 
@@ -37,13 +37,13 @@ function App() {
           />
         ) : (
           <div className="section">
-            <h2 className="section-title">➕ Ajouter un produit</h2>
+            <h2 className="section-title">Ajouter un produit</h2>
             <ProductForm onSubmit={createProduct} />
           </div>
         )}
 
         <div className="section">
-          <h2 className="section-title">📦 Produits ({products.length})</h2>
+          <h2 className="section-title">Produits ({products.length})</h2>
 
           {loading ? (
             <div className="loading">
@@ -51,7 +51,7 @@ function App() {
               <p>Chargement des produits...</p>
             </div>
           ) : products.length === 0 ? (
-            <div className="loading">Aucun produit trouvé</div>
+            <div className="loading">Aucun produit disponible</div>
           ) : (
             <div className="product-grid">
               {products.map(product => (

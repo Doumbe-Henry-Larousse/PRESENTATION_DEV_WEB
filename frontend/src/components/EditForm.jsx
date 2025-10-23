@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { SaveIcon, XIcon } from './Icons';
 
 const EditForm = ({ product, onSubmit, onCancel }) => {
   const [formData, setFormData] = useState({
@@ -42,8 +43,8 @@ const EditForm = ({ product, onSubmit, onCancel }) => {
   };
 
   return (
-    <div className="section" style={{ border: '3px solid #667eea' }}>
-      <h2 className="section-title">✏️ Modifier le produit</h2>
+    <div className="section" style={{ border: '2px solid var(--color-primary)' }}>
+      <h2 className="section-title">Modifier le produit</h2>
       <form onSubmit={handleSubmit}>
         <div className="form-row">
           <div className="form-group">
@@ -117,11 +118,13 @@ const EditForm = ({ product, onSubmit, onCancel }) => {
           </div>
         </div>
 
-        <button type="submit" className="btn">
-          💾 Sauvegarder
+        <button type="submit" className="btn btn-with-icon">
+          <SaveIcon size={16} />
+          <span>Sauvegarder</span>
         </button>
-        <button type="button" className="btn btn-secondary" onClick={onCancel}>
-          ❌ Annuler
+        <button type="button" className="btn btn-secondary btn-with-icon" onClick={onCancel}>
+          <XIcon size={16} />
+          <span>Annuler</span>
         </button>
       </form>
     </div>
