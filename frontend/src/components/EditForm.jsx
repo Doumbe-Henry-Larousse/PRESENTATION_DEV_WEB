@@ -43,7 +43,7 @@ const EditForm = ({ product, onSubmit, onCancel }) => {
   };
 
   return (
-    <div className="section" style={{ border: '2px solid var(--color-primary)' }}>
+    <div className="section edit-form-container">
       <h2 className="section-title">Modifier le produit</h2>
       <form onSubmit={handleSubmit}>
         <div className="form-row">

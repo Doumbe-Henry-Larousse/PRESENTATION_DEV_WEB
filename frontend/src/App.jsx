@@ -4,6 +4,7 @@ import Statistics from './components/Statistics';
 import ProductCard from './components/ProductCard';
 import ProductForm from './components/ProductForm';
 import EditForm from './components/EditForm';
+import { LayersIcon } from './components/Icons';
 import { useState } from 'react';
 
 function App() {
@@ -21,14 +22,25 @@ function App() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient">
+    <div className="bg-gradient">
       <Toaster position="top-right" />
 
-      <div className="container">
-        <h1 className="title">Gestion des produits</h1>
+      {/* Header */}
+      <header className="app-header">
+        <div className="header-content">
+          <div className="header-logo">
+            <LayersIcon size={28} />
+            <h1 className="header-title">Gestion des Produits</h1>
+          </div>
+        </div>
+      </header>
 
+      {/* Main Container */}
+      <div className="container">
+        {/* Statistics Cards */}
         <Statistics products={products} />
 
+        {/* Form Section */}
         {editingProduct ? (
           <EditForm
             product={editingProduct}
@@ -42,8 +54,9 @@ function App() {
           </div>
         )}
 
+        {/* Products List */}
         <div className="section">
-          <h2 className="section-title">Produits ({products.length})</h2>
+          <h2 className="section-title">Liste des produits ({products.length})</h2>
 
           {loading ? (
             <div className="loading">
